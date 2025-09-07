@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="design.css"> <!-- Link to your CSS file -->
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
+    </nav>
+
+    <!-- Main Content Section -->
+    <main>
+        <h1>Products</h1>
+        <!-- This is where the product cards will be injected -->
+        <div id="products-container" class="products-grid">Loading products...</div> 
+    </main>
+
+    <script>
+        // Create a new XMLHttpRequest to fetch product data
+        let request = new XMLHttpRequest();
+        request.open("GET", "https://fakestoreapi.com/products", true); // API endpoint for products
+        request.send();
+
+        // When the request is complete, process the response
+        request.onreadystatechange = function () {
+            if (this.readyState == 4 && this.status == 200) {
+                // Parse the JSON response
+                let products = JSON.parse(this.responseText);
+                
+                // Get the products container element
+                const productsContainer = document.getElementById("products-container");
+                
+                // Clear the 'Loading products...' message once products are fetched
+                productsContainer.innerHTML = '';
+
+                // Loop through the products and create HTML to display them
+                products.forEach((product) => {
+                    const productCard = `
+                        <div class="product-card">
+                            <img src="${product.image}" alt="${product.title}">
+                            <h3>${product.title}</h3>
+                            <p>Price: $${product.price}</p>
+                        </div>
+                    `;
+                    // Append the product card to the container
+                    productsContainer.innerHTML += productCard;
+                });
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="setup"></h1>
+    <h2 class="punchline"></h2>
+
+    <script>
+        request= new XMLHttpRequest()
+        request.open("GET","https://logo.clearbit.com/:domain")
+        request.send()
+
+
+        request.onload=function(){
+            if(request.status==200){
+                data=JSON.parse(request.responseText)
+                console.log(data)
+                document.querySelector(".setup").innerHTML="Setup: "+data.setup
+                document.querySelector(".punchline").innerHTML="Punch line: "+data.punchline
+
+            }
+        }
+    </script>
+
+</body>
+</html>

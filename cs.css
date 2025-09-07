@@ -1,0 +1,8 @@
+body{
+    background-image: url("labasan.jpg");
+    margin: auto;
+    width: 30%;
+    border: 10px solid black;
+    padding: 10px;
+    color: white;
+}

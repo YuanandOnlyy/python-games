@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="cs.css">
+</head>
+<body>
+    <label for="first">First number</label>
+    <input type="number" id="first" placeholder="Enter first number"><br>
+    <label for="second">Second Number</label>
+    <input type="number" id="second" placeholder="Enter second number"><br>
+
+    <label for="add">Add</label>
+    <input type="radio" id="add" name="operation"><br>
+    <label for="sub">sub</label>
+    <input type="radio" id="sub" name="operation"><br>
+    <label for="multi">multi</label>
+    <input type="radio" id="multi" name="operation"><br>
+    <label for="div">div</label>
+    <input type="radio" id="div" name="operation"><br>
+
+    <button type="button" onclick="calculate()">Calculate</button>
+    <p id="output">ANSWER</p>
+
+    <script>
+        function calculate(){
+            let num1=parseFloat(document.getElementById("first").value);
+            let num2=parseFloat(document.getElementById("second").value);
+            let result;
+
+
+
+            if(document.getElementById("add").checked){
+                result=num1+num2;
+                alert(document.getElementById("output").innerHTML= result);   
+                reset()            
+            }
+
+            else if(document.getElementById("sub").checked){
+                result=num1-num2;
+                alert(document.getElementById("output").innerHTML= result);
+                reset() 
+            }
+            else if(document.getElementById("multi").checked){
+                result=num1*num2;
+                alert(document.getElementById("output").innerHTML= result);
+                reset() 
+            }
+            else if(document.getElementById("div").checked){
+                if(num2==0){
+                    alert(document.getElementById("output").innerHTML="INVALID NUMBER");
+                    reset() 
+                }
+                    else{
+                        result=num1/num2;
+                        alert(document.getElementById("output").innerHTML= result);
+                        reset() 
+                    }
+            }
+
+        }
+
+
+        function reset(){
+            document.getElementById("first").value = "";
+            document.getElementById("second").value = "";
+            document.getElementById("add").checked = false;
+            document.getElementById("sub").checked = false;
+            document.getElementById("multi").checked = false;
+            document.getElementById("div").checked = false;
+        }
+    </script>
+</body>
+</html>
